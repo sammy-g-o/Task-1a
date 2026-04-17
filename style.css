@@ -1,0 +1,400 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --priority-color: #9d1414;
+    --status-color: #9d1414;
+    --status-bg: rgba(157, 20, 20, 0.08);
+    --text: #1a1a1a;
+    --muted: #595959;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    --border: #e4e4e7;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: #f6f7f9;
+    padding: 1rem;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.card-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 520px;
+    margin: 2rem auto;
+    background: var(--card-bg);
+    border-left: 0.25rem solid var(--priority-color);
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+/* ---- Priority-driven accents ---- */
+.wrapper[data-priority="high"] {
+    --priority-color: #c81e1e;
+}
+
+.wrapper[data-priority="medium"] {
+    --priority-color: #c78a00;
+}
+
+.wrapper[data-priority="low"] {
+    --priority-color: #2f855a;
+}
+
+/* ---- Status-driven accents ---- */
+.wrapper[data-status="in-progress"] {
+    --status-color: #1d4ed8;
+    --status-bg: rgba(29, 78, 216, 0.1);
+}
+
+.wrapper[data-status="pending"] {
+    --status-color: #6b7280;
+    --status-bg: rgba(107, 114, 128, 0.12);
+}
+
+.wrapper[data-status="done"] {
+    --status-color: #15803d;
+    --status-bg: rgba(21, 128, 61, 0.12);
+    --priority-color: #15803d;
+}
+
+.wrapper[data-status="done"] .todo-description,
+.wrapper[data-status="done"] .todo-title {
+    color: var(--muted);
+}
+
+/* ---- Overdue ---- */
+.wrapper.is-overdue:not([data-status="done"]) {
+    border-left-color: #b91c1c;
+}
+
+.wrapper.is-overdue:not([data-status="done"]) .time-remaining {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.overdue-badge {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* ---- Top row: checkbox + title + controls ---- */
+.top-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 0.75rem;
+}
+
+#complete-toggle {
+    width: 18px;
+    height: 18px;
+    margin-top: 4px;
+    accent-color: var(--status-color);
+    cursor: pointer;
+}
+
+.title-block {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.priority-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--priority-color);
+    flex-shrink: 0;
+}
+
+.todo-title {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    word-break: break-word;
+}
+
+.todo-title.complete {
+    text-decoration: line-through;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.status-control {
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--status-color);
+    background: var(--status-bg);
+    color: var(--status-color);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.btn--expand,
+.btn--edit,
+.btn--delete {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.85rem;
+}
+
+.btn--expand:hover,
+.btn--edit:hover,
+.btn--delete:hover {
+    background: #f3f4f6;
+}
+
+/* ---- Collapsible description ---- */
+.collapsible {
+    overflow: hidden;
+}
+
+.collapsible.is-collapsed .todo-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.todo-description {
+    color: var(--muted);
+    line-height: 1.55;
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+/* ---- Tags ---- */
+.tags__container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+}
+
+.tags__container li {
+    padding: 3px 10px;
+    text-transform: capitalize;
+    background-color: rgba(210, 105, 30, 0.18);
+    color: #8a4a0c;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* ---- Meta row (status + priority + overdue) ---- */
+.meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.status-pill {
+    border: 1px solid var(--status-color);
+    background: var(--status-bg);
+    color: var(--status-color);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.priority-pill {
+    border: 1px solid var(--priority-color);
+    color: var(--priority-color);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+
+/* ---- Due date / time remaining row ---- */
+.due-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 0.75rem;
+}
+
+.time-remaining {
+    font-weight: 500;
+}
+
+/* ---- Edit form ---- */
+[hidden] {
+    display: none !important;
+}
+
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.field label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.field input,
+.field textarea,
+.field select {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    color: var(--text);
+    background: #fff;
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.btn--save,
+.btn--cancel {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn--save {
+    background: #1d4ed8;
+    color: #fff;
+    border-color: #1d4ed8;
+}
+
+.btn--save:hover {
+    background: #1e40af;
+}
+
+.btn--cancel {
+    background: #fff;
+    color: var(--text);
+}
+
+.btn--cancel:hover {
+    background: #f3f4f6;
+}
+
+/* ---- Focus ---- */
+:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+    .wrapper {
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+
+    .top-row {
+        grid-template-columns: auto 1fr;
+    }
+
+    .controls {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+
+    .status-control {
+        flex: 1 1 auto;
+    }
+}
+
+@media (min-width: 768px) {
+    .field-row {
+        flex-direction: row;
+    }
+
+    .field-row .field {
+        flex: 1 1 0;
+    }
+}
+
+@media (min-width: 1024px) {
+    .wrapper {
+        max-width: 600px;
+    }
+}
